@@ -2,6 +2,16 @@
 
 Proofs by reduction are kind of like proofs by contradiction. We first assume that problem X is hard (e.g. factoring a product of large prime numbers). We then have an efficient adversary `A` attacking some cryptographic construction `gamma` with success probability `epsilon(n)`. We then construct an efficient adversary `A'` (the reduction) that tackles problem X by running `A` as a subroutine. If `A` succeeds in breaking `gamma`, then it should allow `A'` to break X with at least inverse polynomial probability `1/p(n)`. This means that `A'` is expected to have a success rate of `epsilon(n)/p(n)`, which may not be negligible, therefore contradicting the assumption. Hence, `epsilon(n)` must be negligible, so `gamma` must be secure.
 
+### Alternative explanation
+
+1. By definition of a PRG, `|Pr[D(G(k)) == 1] - Pr[D(w) == 1]| <= negl(n)`
+2. If `w` is true random, then `Pr[D(w) == 1]` is equivalent to the one-time-pad problem.
+3. This is known to be `1/2`
+4. Hence, `|Pr[D(G(k)) == 1] - 1/2| <= negl(n)`.
+5. `Pr[D(G(k)) == 1]` is equivalent to `Pr[PrivK...`]
+
+Nevermind, I'll consult the slides on a different day.
+
 ### Example construction
 
 Let's take the concept of a one-time pad. Essentially, we have a "pad" which is as long as our plaintext. Our ciphertext is defined by `c[i] = xor(pad[i], m[i])`. Now that we have PRGs, we don't need to send this pad anymore! We can simply share a seed used by `G` to generate the appropriate pad. Furthermore, our seed does not need to be as long as our plaintext, since `G` expands the seed. Formally:
