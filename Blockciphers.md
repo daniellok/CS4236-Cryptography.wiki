@@ -19,6 +19,8 @@ The DES blockcipher algorithm employs a few subroutines:
 3. `IPinv(M)` - The inverse of the IP mapping.
 4. `f(Kr, R)` - A subroutine used in something called a _Feistel round_. `Kr` is the subkey for round `r` (there are 16).
 
+The details of the subroutines will be gone over later.
+
 The definition of DES is as follows:
 ```python
 def DES(K, M):
@@ -33,3 +35,9 @@ def DES(K, M):
     C = IPinv(L + R)                      # in the notes, this is L16 and R16
     return C
 ```
+
+### `f` subroutine
+
+### `KeySchedule` subroutine
+
+## Key-recovery attacks
