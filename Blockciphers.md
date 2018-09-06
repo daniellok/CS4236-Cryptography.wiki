@@ -37,7 +37,30 @@ def DES(K, M):
 ```
 
 ### `f` subroutine
+```python
+def f(J, R):                                # J is the key for the current round
+    R = E(R)                                # E is a fixed expansion function
+    R = xor(R, J)                           # Expanded R is XOR-ed with J
+    (R0, ..., R7) = (R[:6], ..., R[42:48])  # Split 48-bit R into 8 x 6-bit groups
+    for i in range(8):
+        Ri = Si(Ri)                         # Si is the i-th S-box table (this is fixed)
+    R = R0 + ... + R7                       # Combine the strings back to 32 bits.
+    R = P(R)                                # P is another fixed permutation function
+    return R
+```
 
 ### `KeySchedule` subroutine
+```python
+def KeySchedule(K):
+    K = PC1(K)                           # PC1 is a fixed permutation function
+    C, D = K                             # Split K into two halves
+    K = [0] * 16                         # Initialize 16-space array
+    for r in range(16):
+        j = 1 if r in [0,1,8,15] else 2  # Add some flavor I guess?
+        C = bit_rotate_left(C, j)        # This round's C is last round's C rotated
+        D = bit_rotate_left(D, j)        # Same with D
+        K[r] = PC2(C + D)                # PC2 is a permutation from 56 bits to 48
+    return K                             # Return all 16 subkeys
+```
 
 ## Key-recovery attacks
