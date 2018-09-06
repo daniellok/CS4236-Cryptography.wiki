@@ -64,3 +64,15 @@ def KeySchedule(K):
 ```
 
 ## Key-recovery attacks
+A common example of an attack is to perform an exhaustive search across all possible keys `k`, such that if an adversary is given `q` input-output pairs,
+```python
+for i in range(q):
+    Enc(k, Mq) = Cq
+```
+Usually, even a small value of `q` allows an adversary to differentiate between all other keys that could possibly produce the pairs. However, no blockcipher is immune to this---their job is only to make such an attack prohibitive. With DES's 56-bit key size and 64-bit block size, an exhaustive key search would take 22.8 years on a single chip. There are some results of cryptanalysis that have broken other blockciphers, but the most effective attack against DES appears to be exhaustive search.
+
+This is because actually, the above computations (comparing encodings to the received ciphertexts) can be performed in parallel---they have to relation to one another. In 1993, Michael J. Wiener proposed a machine that could perform an exhaustive search in just a few hours. The Electronic Frontier Foundation actually built one of these machines for $250,000, and showed that DES can be cracked in just a few days.
+
+However, it says a lot that the most effective attack is still exhaustive key search. This is not a unique weakness of the algorithm, since every blockcipher suffers from it. However, we still cannot ignore the fact that this weakness exists. The world has since moved on to ciphers with larger (128, 192, 256-bit) block sizes.
+
+It turns out that actually the best 
