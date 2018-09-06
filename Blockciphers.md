@@ -30,7 +30,7 @@ def DES(K, M):
     for i in range(16):
         last_L = L
         last_R = R
-        L = last_R                        # bleh, hard to do notation here. use R to update L
+        L = last_R                        # use R to update L
         R = xor(f(K[r], last_R), last_L)  # use f to update R, each round uses a different K
     C = IPinv(L + R)                      # in the notes, this is L16 and R16
     return C
