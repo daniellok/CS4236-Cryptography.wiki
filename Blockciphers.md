@@ -74,5 +74,3 @@ Usually, even a small value of `q` allows an adversary to differentiate between 
 This is because actually, the above computations (comparing encodings to the received ciphertexts) can be performed in parallel---they have to relation to one another. In 1993, Michael J. Wiener proposed a machine that could perform an exhaustive search in just a few hours. The Electronic Frontier Foundation actually built one of these machines for $250,000, and showed that DES can be cracked in just a few days.
 
 However, it says a lot that the most effective attack is still exhaustive key search. This is not a unique weakness of the algorithm, since every blockcipher suffers from it. However, we still cannot ignore the fact that this weakness exists. The world has since moved on to ciphers with larger (128, 192, 256-bit) block sizes.
-
-It turns out that actually the best 
